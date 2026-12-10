@@ -20,7 +20,8 @@ assets/css/style.css        the visual system (navy / gold / cream)
 assets/js/main.js           EN·KR switch, mobile menu, lightbox, copy-template
 assets/fonts/               Playfair Display + Inter (self-hosted woff2)
 images/                     logo lockups (transparent PNG), workbook page previews,
-                            trinity-bookshelf.jpg and covers/ (book cover photos)
+                            trinity-bookshelf.jpg, nonfiction-news-desk.jpg,
+                            nonfiction-history-world.jpg and covers/ (book cover photos)
 ```
 
 - **Language**: Korean is the default for first-time visitors (most families are in Korea); the header
@@ -52,6 +53,16 @@ images/                     logo lockups (transparent PNG), workbook page previe
   parent’s published two-year review — followed by the **2.5-year growth timeline** (2023 → 2026): five
   steps from Roald Dahl in G5 to *Tuesdays with Morrie* / *The Curious Incident* in G8, with two links to
   the parent’s original blog posts. Horizontal rail on desktop, vertical rail from 1080px down.
+- **Nonfiction & Current Affairs programme** (`#nonfiction`, navy-and-gold, right after the Program
+  section): the current-affairs, history and nonfiction strand, presented as part of the same twelve-week
+  programme rather than a separate course. Two generated editorial photographs
+  (`images/nonfiction-news-desk.jpg`, `images/nonfiction-history-world.jpg`), a 4-novel / 3-session rhythm
+  strip (`예: 4권 정규 코스 구성 → 원서 ① → 시사·역사 스페셜 1 → …`), four pillars with tag rows, a format
+  block and a gold CTA to the Google Form. The smaller “between books” box in the week section is now a
+  one-line pointer to `#nonfiction`. Both languages are carried in `data-en-html` / `data-kr-html`.
+- **Korean line breaks**: headings and key copy carry deliberate `<br>` breaks and `&nbsp;` bindings
+  (e.g. `선생님&nbsp;한&nbsp;분`, `그&nbsp;한&nbsp;가지입니다`) so no determiner or particle is left stranded at the end
+  of a line at 390px or 1440px; `.nb{white-space:nowrap}` keeps parentheticals and currency symbols together.
 - **Tuition**: intentionally left blank. The KRW (₩) and EUR (€) slots are placeholder lines in the
   *Term & Tuition* block; fill in the numbers in `index.html` (search for `class="blank"`).
 - **Images**: the workbook, Power 15 and Charlotte’s Web pages were rendered from the source PDFs at 160 dpi,
