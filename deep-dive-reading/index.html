@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="images/logo-mark-navy.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=20261211b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261211c">
 </head>
 
 <body data-lang="kr"
@@ -48,6 +48,15 @@
       <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false"><span></span></button>
     </div>
   </div>
+
+  <!-- mobile quick jump: one row under the bar, always reachable -->
+  <nav class="quick-jump" aria-label="Sections">
+    <a href="#why" data-en="Why" data-kr="왜 딥다이브">왜 딥다이브</a>
+    <a href="#program" data-en="Curriculum" data-kr="커리큘럼">커리큘럼</a>
+    <a href="#nonfiction" data-en="Debate" data-kr="시사·디베이트">시사·디베이트</a>
+    <a href="#voices" data-en="Stories" data-kr="후기">후기</a>
+    <a href="#inquire" class="qj-cta" data-en="Apply" data-kr="신청">신청</a>
+  </nav>
 
   <div class="mobile-menu">
     <a href="#why" data-en="Why Deep Dive" data-kr="왜 딥다이브">왜 딥다이브</a>
@@ -172,8 +181,8 @@
             <li data-en="Built on recall and memorisation" data-kr="암기력 중심의 문제">Built on recall and memorisation</li>
           </ul>
           <div class="ws-ex">
-            <p><b>Q</b><span data-en="What happened in the chapter?" data-kr="이번 챕터에서 무슨 일이 있었나요?">What happened in the chapter?</span></p>
-            <p><b>A</b><span data-en="Wilbur was saved." data-kr="윌버는 살았습니다.">Wilbur was saved.</span></p>
+            <p><b>Q</b><span class="ws-txt"><span class="ws-en">What happened in the chapter?</span><span class="ws-kr">이번 챕터에서 무슨 일이 있었나요?</span></span></p>
+            <p><b>A</b><span class="ws-txt"><span class="ws-en">Wilbur was saved.</span><span class="ws-kr">윌버는 살았습니다.</span></span></p>
           </div>
         </article>
 
@@ -186,8 +195,8 @@
             <li data-en="Critical thinking, put into the child’s own words" data-kr="비판적 사고와 표현 중심">Critical thinking, put into the child’s own words</li>
           </ul>
           <div class="ws-ex">
-            <p><b>Q</b><span data-en="Why do you think Fern protected Wilbur even when adults disagreed?" data-kr="어른들이 반대했는데도 펀은 왜 윌버를 지켰을까요?">Why do you think Fern protected Wilbur even when adults disagreed?</span></p>
-            <p><b>A</b><span data-en="She believed life mattered even when others thought practically." data-kr="다른 사람들이 실용적으로 판단할 때도, 그녀는 생명이 소중하다고 믿었기 때문입니다.">She believed life mattered even when others thought practically.</span></p>
+            <p><b>Q</b><span class="ws-txt"><span class="ws-en">Why do you think Fern protected Wilbur even when adults disagreed?</span><span class="ws-kr">어른들이 반대했는데도 펀은 왜 윌버를 지켰을까요?</span></span></p>
+            <p><b>A</b><span class="ws-txt"><span class="ws-en">She believed life mattered even when others thought practically.</span><span class="ws-kr">다른 사람들이 실용적으로 판단할 때도, 그녀는 생명이 소중하다고 믿었기 때문입니다.</span></span></p>
           </div>
         </article>
       </div>
@@ -261,7 +270,7 @@
         </article>
       </div>
 
-      <p class="tol-result"><span class="tol-sign" aria-hidden="true">=</span> <em>Thought to Language</em></p>
+      <p class="tol-result"><em>Thought to Language</em></p>
     </div>
 
     <div class="bb-pointer reveal">
@@ -977,22 +986,21 @@
         <li class="ps-step">
           <span class="ps-no">01</span>
           <span class="ps-kind" data-en="Think · Deep Question" data-kr="생각 · 깊은 질문">Think · Deep Question</span>
-          <p class="ps-q" data-en="Why does Mr. Arable think having a runt will be a problem on the farm? What is he worried about?"
-             data-kr="아라블 씨는 왜 런트가 농장에서 문제가 된다고 생각할까요? 그는 무엇을 걱정하는 걸까요?">Why does Mr. Arable think having a runt will be a problem on the farm? What is he worried about?</p>
+          <p class="ps-q">Why does Mr. Arable think having a runt will be a problem on the farm? What is he worried about?</p>
+          <p class="ps-kr">아라블 씨는 왜 런트가 농장에서 문제라고 생각할까요? 무엇을 걱정하고 있을까요?</p>
         </li>
         <li class="ps-step">
           <span class="ps-no">02</span>
           <span class="ps-kind" data-en="Prompt · Prompt Support" data-kr="문장 틀 · Prompt Support">Prompt · Prompt Support</span>
-          <p class="ps-line" data-en="“Mr. Arable thinks a runt is a problem because …”"
-             data-kr="“아라블 씨는 런트가 문제라고 생각합니다, 왜냐하면 …”">“Mr. Arable thinks a runt is a problem because …”</p>
-          <p class="ps-line" data-en="“He believes farm animals need to be strong and healthy because …”"
-             data-kr="“그는 농장 동물이 튼튼하고 건강해야 한다고 믿습니다, 왜냐하면 …”">“He believes farm animals need to be strong and healthy because …”</p>
+          <p class="ps-line">“Mr. Arable thinks a runt is a problem because&nbsp;…”</p>
+          <p class="ps-line">“He believes farm animals need to be strong and healthy because&nbsp;…”</p>
+          <p class="ps-kr">생각을 영어로 잇도록 돕는 문장 틀</p>
         </li>
         <li class="ps-step ps-step--out">
           <span class="ps-no">03</span>
           <span class="ps-kind" data-en="Express · Student Response" data-kr="표현 · 학생의 답">Express · Student Response</span>
-          <p class="ps-ans" data-en="Mr. Arable thinks a runt is a problem because he believes farm animals need to be strong and healthy to be useful. He worries that raising a runt will cost time, food and money, but it won’t help the farm."
-             data-kr="아라블 씨는 런트가 문제라고 생각합니다. 그는 농장 동물이 쓸모 있으려면 튼튼하고 건강해야 한다고 믿기 때문입니다. 런트를 키우는 데는 시간과 먹이, 돈이 들지만 농장에는 도움이 되지 않을까 걱정합니다.">Mr. Arable thinks a runt is a problem because he believes farm animals need to be strong and healthy to be useful. He worries that raising a runt will cost time, food and money, but it won’t help the farm.</p>
+          <p class="ps-ans">Mr. Arable thinks a runt is a problem because he believes farm animals need to be strong and healthy to be useful. He worries that raising a runt will cost time, food and money, but it won’t help the farm.</p>
+          <p class="ps-kr">프롬프트를 바탕으로 아이가 직접 완성한 영문 답변</p>
         </li>
       </ol>
     </div>
@@ -1370,6 +1378,6 @@
   <span class="lightbox-cap"></span>
 </div>
 
-<script src="assets/js/main.js?v=20261211b"></script>
+<script src="assets/js/main.js?v=20261211c"></script>
 </body>
 </html>
