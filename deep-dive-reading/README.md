@@ -28,10 +28,12 @@ images/                     logo lockups (transparent PNG) and workbook page pre
   the English text; `main.js` applies the chosen language (Korean by default) on load.
 - **Korean typography**: `word-break: keep-all` is applied to headings and body copy when `data-lang="kr"`,
   so words break between words, never mid-word.
-- **Program**: four levels — Starter (AR 1.0–2.9, 8 books), Level 1 Foundation (3.0–5.6, 14), Level 2
-  Deepening (4.5–6.2, 13), Level 3 Critical Seminar (5.5–7.5+, 8) — shown as a 2×2 grid. All **43 titles**
+- **Program**: four levels — Starter (AR 1.0–2.9, 6+ books), Level 1 Foundation (3.0–5.6, 14), Level 2
+  Deepening (4.5–6.2, 13), Level 3 Critical Seminar (5.5–7.5+, 8) — shown as a 2×2 grid. All **41+ titles**
   of the archive are printed in full inside each card (two columns on desktop, one on phones), so nothing
-  is hidden behind a toggle. Book counts appear in each card’s top-right tag.
+  is hidden behind a toggle. Book counts appear in each card’s top-right tag. The shelf keeps growing: new
+  titles are added every term, so the Program headline frames it as an *endless bookshelf* rather than a fixed
+  total.
 - **Materials gallery**: two sets, one per book — *Mr. Popper’s Penguins* (4 pages) and *Charlotte’s Web*
   (3 pages). Every page opens in the lightbox.
 - **Voices**: 6 cards — four real parent messages (children’s names removed) and two quotes from a
