@@ -37,7 +37,9 @@ images/                     logo lockups (transparent PNG) and workbook page pre
 - **Materials gallery**: two sets, one per book — *Mr. Popper’s Penguins* (4 pages) and *Charlotte’s Web*
   (3 pages). Every page opens in the lightbox.
 - **Voices**: 6 cards — four real parent messages (children’s names removed) and two quotes from a
-  parent’s published two-year review.
+  parent’s published two-year review — followed by the **2.5-year growth timeline** (2023 → 2026): five
+  steps from Roald Dahl in G5 to *Tuesdays with Morrie* / *The Curious Incident* in G8, with two links to
+  the parent’s original blog posts. Horizontal rail on desktop, vertical rail from 1080px down.
 - **Tuition**: intentionally left blank. The KRW (₩) and EUR (€) slots are placeholder lines in the
   *Term & Tuition* block; fill in the numbers in `index.html` (search for `class="blank"`).
 - **Images**: the workbook, Power 15 and Charlotte’s Web pages were rendered from the source PDFs at 160 dpi,
