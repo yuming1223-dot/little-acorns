@@ -160,13 +160,13 @@
     var qjTick = false;
     function markCurrent() {
       qjTick = false;
-      var line = (header ? header.offsetHeight : 0) + 20;
+      // mark the section occupying the upper middle of the screen
+      var line = window.innerHeight * 0.45;
       var current = -1;
       qjTargets.forEach(function (el, i) {
         if (!el) return;
         var r = el.getBoundingClientRect();
-        // only the section actually on screen is marked — not the last one passed
-        if (r.top - line <= 0 && r.bottom - line > 0) current = i;
+        if (r.top <= line && r.bottom > line) current = i;
       });
       qjLinks.forEach(function (a, i) {
         if (i === current) a.setAttribute('aria-current', 'true');
