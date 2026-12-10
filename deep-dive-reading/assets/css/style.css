@@ -368,7 +368,7 @@ body.menu-open .mobile-menu{display:block}
 /* ---------- special track (Roald Dahl) ---------- */
 .special-track{
   margin-top:26px;
-  display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(24px,3.4vw,54px);
+  display:grid;grid-template-columns:1fr;gap:clamp(26px,3vw,38px);
   align-items:start;
   background:var(--navy);color:var(--cream);
   border:1px solid rgba(181,154,91,.42);
@@ -388,7 +388,7 @@ body.menu-open .mobile-menu{display:block}
   font-size:clamp(20px,2.2vw,27px);line-height:1.32;letter-spacing:-.015em;
   margin:0 0 16px;word-break:keep-all;
 }
-.special-track-copy{min-width:0}
+.special-track-copy{min-width:0;max-width:680px}
 .special-track h3 .ttl-line{display:block}
 .special-track p{font-size:14.4px;line-height:1.85;color:rgba(250,247,240,.74);margin:0}
 .special-track p em{color:var(--cream);font-style:italic}
@@ -410,6 +410,82 @@ body.menu-open .mobile-menu{display:block}
   font-family:var(--sans);font-style:normal;font-size:9.5px;font-weight:600;
   letter-spacing:.16em;color:var(--gold-soft);transform:translateY(-1px);
 }
+
+/* ---------- endless bookshelf banner ---------- */
+.program-banner{
+  position:relative;width:100vw;
+  margin:0 calc(50% - 50vw) clamp(30px,4vw,48px);
+  overflow:hidden;background:var(--navy-deep);
+}
+.program-banner img{
+  width:100%;height:clamp(190px,25vw,340px);object-fit:cover;object-position:center 44%;
+  display:block;
+}
+.program-banner::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(12,29,56,.34),rgba(12,29,56,0) 34%),
+    linear-gradient(0deg,rgba(12,29,56,.92),rgba(12,29,56,.30) 40%,rgba(12,29,56,0) 70%);
+}
+.program-banner figcaption{
+  position:absolute;left:0;right:0;bottom:0;z-index:1;
+  padding:0 clamp(22px,4vw,56px) clamp(16px,2.2vw,26px);
+  padding-left:max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)));
+  padding-right:max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)));
+  display:flex;align-items:center;gap:12px;
+  font-family:var(--sans);font-size:10.5px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;line-height:1.7;
+  color:var(--gold-soft);
+}
+.program-banner figcaption::before{
+  content:"";flex:0 0 auto;width:34px;height:1px;
+  background:linear-gradient(90deg,var(--gold),rgba(181,154,91,.15));
+}
+body[data-lang="kr"] .program-banner figcaption{letter-spacing:.14em;text-transform:none;font-size:11.5px}
+
+/* ---------- book cover shelves ---------- */
+.cover-shelf,.cover-strip{
+  list-style:none;margin:0;padding:0;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(14px,1.9vw,26px);
+}
+.cover-strip{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cover-shelf li,.cover-strip li{min-width:0}
+.cover-shelf figure,.cover-strip figure{margin:0;display:flex;flex-direction:column}
+.cover-shelf img,.cover-strip img{
+  width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:center top;
+  border-radius:3px;background:rgba(250,247,240,.06);
+  box-shadow:0 1px 2px rgba(9,20,38,.28),0 14px 26px -14px rgba(9,20,38,.62);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease);
+}
+.cover-shelf li:hover img,.cover-strip li:hover img{
+  transform:translateY(-8px);
+  box-shadow:0 3px 6px rgba(9,20,38,.22),0 26px 40px -18px rgba(9,20,38,.6);
+}
+.cover-shelf figcaption,.cover-strip figcaption{
+  margin-top:11px;
+  font-family:var(--serif);font-style:italic;font-size:12.5px;line-height:1.35;
+  color:var(--cream);
+}
+.cover-shelf figcaption{color:rgba(250,247,240,.86)}
+.cover-strip figcaption{color:var(--navy)}
+.cover-strip .lv{
+  display:block;margin-top:5px;
+  font-family:var(--sans);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);
+}
+body[data-lang="kr"] .cover-strip .lv{letter-spacing:.12em}
+
+/* signature shelf (cream) */
+.signature-shelf{margin-top:clamp(34px,4vw,52px);border-top:1px solid rgba(181,154,91,.32);padding-top:clamp(26px,3vw,36px)}
+.shelf-head{margin-bottom:clamp(22px,2.6vw,32px)}
+.shelf-head h4{
+  font-family:var(--serif);font-weight:500;font-size:clamp(18px,1.5vw,23px);line-height:1.35;
+  letter-spacing:-.015em;color:var(--navy);margin:0;
+  text-wrap:balance;
+}
+.shelf-head .eyebrow{margin-bottom:14px}
+.shelf-note{font-size:13px;line-height:1.75;color:var(--muted);margin:14px 0 0;max-width:640px}
 .contact-row--form .k{color:var(--gold-soft)}
 .contact-row--form .v{color:var(--gold-soft)}
 .contact-row--form a.v:hover{color:var(--cream)}
@@ -740,6 +816,7 @@ body[data-lang="kr"] .growth-grade{letter-spacing:.06em}
   .voices-grid{grid-template-columns:1fr}
   .voice blockquote{padding-right:46px}
   .special-track{grid-template-columns:1fr;gap:26px}
+  .cover-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
   .tuition{grid-template-columns:1fr;gap:24px}
   .currency{border-left:0;border-top:1px solid rgba(181,154,91,.3);padding-left:0;padding-top:20px}
   .footer-top{grid-template-columns:1fr 1fr}
@@ -776,6 +853,18 @@ body[data-lang="kr"] .growth-grade{letter-spacing:.06em}
   .inquiry-actions .btn{width:100%}
   .special-track{padding:26px 22px}
   .special-books li{font-size:14.5px;padding:10px 0}
+  /* the Dahl shelf becomes a swipeable rail on phones */
+  .cover-shelf{
+    grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;gap:14px;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+    padding-bottom:10px;scrollbar-width:thin;
+  }
+  .cover-shelf li{scroll-snap-align:start}
+  .cover-shelf figcaption{font-size:11.5px}
+  .cover-strip figcaption{font-size:11px}
+  .program-banner img{height:clamp(165px,42vw,235px)}
+  .program-banner figcaption{font-size:10px;letter-spacing:.14em;text-transform:none;line-height:1.65}
+  .program-banner figcaption::before{width:22px}
   .hero-art{display:flex;gap:12px;align-items:flex-start}
   .hero-page-main{width:58%;margin-left:0;order:1}
   .hero-page-back{position:relative;width:42%;right:auto;top:auto;margin-top:26px;order:2}

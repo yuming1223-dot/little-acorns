@@ -19,7 +19,8 @@ index.html                  all page content, both languages inline
 assets/css/style.css        the visual system (navy / gold / cream)
 assets/js/main.js           EN·KR switch, mobile menu, lightbox, copy-template
 assets/fonts/               Playfair Display + Inter (self-hosted woff2)
-images/                     logo lockups (transparent PNG) and workbook page previews
+images/                     logo lockups (transparent PNG), workbook page previews,
+                            trinity-bookshelf.jpg and covers/ (book cover photos)
 ```
 
 - **Language**: Korean is the default for first-time visitors (most families are in Korea); the header
@@ -28,12 +29,19 @@ images/                     logo lockups (transparent PNG) and workbook page pre
   the English text; `main.js` applies the chosen language (Korean by default) on load.
 - **Korean typography**: `word-break: keep-all` is applied to headings and body copy when `data-lang="kr"`,
   so words break between words, never mid-word.
-- **Program**: four levels — Starter (AR 1.0–2.9, 6+ books), Level 1 Foundation (3.0–5.6, 14), Level 2
-  Deepening (4.5–6.2, 13), Level 3 Critical Seminar (5.5–7.5+, 8) — shown as a 2×2 grid. All **41+ titles**
+- **Program**: four levels — Starter (AR 1.0–2.9, 7+ books), Level 1 Foundation (3.0–5.6, 18), Level 2
+  Deepening (4.5–6.2, 13), Level 3 Critical Seminar (5.5–7.5+, 8) — shown as a 2×2 grid. All **46+ titles**
   of the archive are printed in full inside each card (two columns on desktop, one on phones), so nothing
   is hidden behind a toggle. Book counts appear in each card’s top-right tag. The shelf keeps growing: new
   titles are added every term, so the Program headline frames it as an *endless bookshelf* rather than a fixed
   total.
+- **Endless bookshelf banner**: `images/trinity-bookshelf.jpg` — a generated, editorial Long Room (Trinity
+  College Dublin) library image, full-bleed at the top of the Program section, with a bilingual caption.
+- **Book covers**: `images/covers/` holds 16 real cover photographs, downloaded once and served from the repo
+  (no external hotlinking). Ten Roald Dahl covers sit under the special track; six signature covers
+  (*Charlotte’s Web*, *The One and Only Ivan*, *Holes*, *Wonder*, *The Giver*, *Tuesdays with Morrie*) form the
+  strip below it. Each is normalised to 420px wide and shown in a 2:3 frame; the Dahl row becomes a swipeable
+  rail on phones.
 - **Materials gallery**: two sets, one per book — *Mr. Popper’s Penguins* (4 pages) and *Charlotte’s Web*
   (3 pages). Every page opens in the lightbox.
 - **Voices**: 6 cards — four real parent messages (children’s names removed) and two quotes from a
