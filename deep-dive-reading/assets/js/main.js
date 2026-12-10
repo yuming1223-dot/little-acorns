@@ -163,7 +163,10 @@
       var line = (header ? header.offsetHeight : 0) + 20;
       var current = -1;
       qjTargets.forEach(function (el, i) {
-        if (el && el.getBoundingClientRect().top - line <= 0) current = i;
+        if (!el) return;
+        var r = el.getBoundingClientRect();
+        // only the section actually on screen is marked — not the last one passed
+        if (r.top - line <= 0 && r.bottom - line > 0) current = i;
       });
       qjLinks.forEach(function (a, i) {
         if (i === current) a.setAttribute('aria-current', 'true');
