@@ -385,9 +385,11 @@ body.menu-open .mobile-menu{display:block}
 }
 .special-track h3{
   font-family:var(--serif);font-weight:500;color:var(--cream);
-  font-size:clamp(21px,2.3vw,29px);line-height:1.28;letter-spacing:-.015em;
+  font-size:clamp(20px,2.2vw,27px);line-height:1.32;letter-spacing:-.015em;
   margin:0 0 16px;word-break:keep-all;
 }
+.special-track-copy{min-width:0}
+.special-track h3 .ttl-line{display:block}
 .special-track p{font-size:14.4px;line-height:1.85;color:rgba(250,247,240,.74);margin:0}
 .special-track p em{color:var(--cream);font-style:italic}
 .special-cta{
