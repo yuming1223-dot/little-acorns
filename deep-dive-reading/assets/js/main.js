@@ -97,13 +97,25 @@
   });
 
   /* ---------------- sticky header ---------------- */
-  var header = document.querySelector('.site-header');
-  function onScroll() {
+  var header = document.querySelector('.site-header');  function onScroll() {
     if (!header) return;
     header.classList.toggle('is-stuck', window.scrollY > 12);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
+
+  /* ---------------- land on #hash after images settle ---------------- */
+  function landOnHash() {
+    var id = location.hash.slice(1);
+    if (!id) return;
+    var el = document.getElementById(id);
+    if (el) el.scrollIntoView({ block: 'start' });
+  }
+  window.addEventListener('load', function () {
+    if (!location.hash) return;
+    setTimeout(landOnHash, 60);
+    setTimeout(landOnHash, 700);
+  });
 
   /* ---------------- mobile menu ---------------- */
   var toggle = document.querySelector('.nav-toggle');
