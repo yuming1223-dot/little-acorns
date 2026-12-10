@@ -1,6 +1,6 @@
 # Deep Dive Reading — website prototype
 
-A four-page, bilingual (EN / KR) static site. No build step, no dependencies to install.
+A single scrolling page, bilingual (EN / KR), static. No build step, no dependencies to install.
 
 ## View it
 
@@ -14,24 +14,29 @@ python3 -m http.server 8000
 
 ## Pages
 
-| File | Page | Sections |
-| --- | --- | --- |
-| `index.html` | 홈 / Home | hero, manifesto, why, how a week works, Kevin, next-step cards |
-| `curriculum.html` | 커리큘럼 / Curriculum | Trinity banner, four levels, Roald Dahl track, nonfiction & debate, materials + lightbox, Power 15 |
-| `stories.html` | 후기 · 성장 기록 / Stories | six parent voices, live Zoom photo, 2023 → 2026 growth timeline, source links |
-| `apply.html` | 수강 안내 · 신청 / Apply | tuition (KRW / EUR blanks), term facts, time zones, Google Form CTA |
+| File | What it is |
+| --- | --- |
+| `index.html` | everything, in one scrolling page — hero, manifesto, `#why`, `#week`, `#about` (Kevin), `#program`, `#nonfiction`, `#materials`, `#voices`, `#global` (time zones), `#inquire` (tuition), `#contact` (enquiry), closing cards |
+| `curriculum.html` | instant redirect → `index.html#program` |
+| `stories.html` | instant redirect → `index.html#voices` |
+| `apply.html` | instant redirect → `index.html#inquire` |
 
-The same header, footer, `KR / EN` switch, mobile drawer and language memory (localStorage) run on all four
-pages; `aria-current="page"` marks the active nav item. Shared markup (head, header, footer) is duplicated
-the way a static site usually does it — edit all four when changing the nav.
+The three redirect files exist only so links made while the site was briefly split into four pages still
+land in the right place; nothing is ever shown there for more than an instant.
+
+The header nav jumps to sections on the same page: `왜 딥다이브` → `#why`, `커리큘럼` → `#program`,
+`시사·디베이트` → `#nonfiction`, `후기` → `#voices`, `신청` → `#inquire` (the gold button too).
+`section[id]{scroll-margin-top:100px}` keeps the section title clear of the sticky header, and
+`html{scroll-behavior:smooth}` makes the jump glide. The footer repeats the same five anchors plus
+`#contact`.
 
 ## What is inside
 
 ```
-index.html                  home page
-curriculum.html             curriculum page
-stories.html                stories & growth page
-apply.html                  tuition & application page
+index.html                  the whole page
+curriculum.html             redirect → index.html#program
+stories.html                redirect → index.html#voices
+apply.html                  redirect → index.html#inquire
 assets/css/style.css        the visual system (navy / gold / cream)
 assets/js/main.js           EN·KR switch, mobile menu, lightbox, copy-template
 assets/fonts/               Playfair Display + Inter (self-hosted woff2)
@@ -41,8 +46,8 @@ images/                     logo lockups (transparent PNG), workbook page previe
 ```
 
 - **Language**: Korean is the default for first-time visitors (most families are in Korea); the header
-  `KR / EN` switch overrides it and remembers the choice in `localStorage`, so it carries across all four
-  pages. Every string lives in `data-en` / `data-kr` attributes — edit both sides of a pair. The static markup
+  `KR / EN` switch overrides it and remembers the choice in `localStorage`. Every string lives in
+  `data-en` / `data-kr` attributes — edit both sides of a pair. The static markup
   carries the English text; `main.js` applies the chosen language (Korean by default) on load. Page titles and
   descriptions per language sit on `<body data-title-en|kr>` / `data-desc-en|kr`.
 - **Ampersands**: Playfair Display draws `&` as a swash, so English headings spell it out as `and`
@@ -66,13 +71,15 @@ images/                     logo lockups (transparent PNG), workbook page previe
   Animal Farm, The Outsiders) fan out above the reading list and spread on hover. Each is normalised to 420px
   wide (smaller originals kept at native size) and shown in a 2:3 frame; the Dahl row becomes a swipeable rail
   on phones.
-- **Materials gallery**: two sets, one per book — *Mr. Popper’s Penguins* (4 pages) and *Charlotte’s Web*
-  (3 pages). Every page opens in the lightbox.
+- **Materials gallery**: two sets, one per book — *Mr. Popper’s Penguins* (4 pages, the last being the
+  Power 15 vocabulary cover) and *Charlotte’s Web* (3 pages). Every page opens in the lightbox. The old
+  standalone Power 15 block (four sample words: *pompous*, *absent-minded*, *mischief*, *blizzard*) was
+  removed — the Power 15 page in the gallery already shows it.
 - **Voices**: 6 cards — four real parent messages (children’s names removed) and two quotes from a
   parent’s published two-year review — followed by the **2.5-year growth timeline** (2023 → 2026): five
   steps from Roald Dahl in G5 to *Tuesdays with Morrie* / *The Curious Incident* in G8, with two links to
   the parent’s original blog posts. Horizontal rail on desktop, vertical rail from 1080px down.
-- **Nonfiction & Current Affairs programme** (`curriculum.html#nonfiction`, navy-and-gold, right after the
+- **Nonfiction & Current Affairs programme** (`#nonfiction`, navy-and-gold, right after the
   Program section): the current-affairs, history and nonfiction strand, presented as part of the same
   twelve-week programme rather than a separate course. Two generated editorial visuals
   (`images/nonfiction-magazine-cover.png`, `images/nonfiction-broadsheet.png`), a 4-novel / 3-session rhythm
@@ -83,7 +90,7 @@ images/                     logo lockups (transparent PNG), workbook page previe
   (e.g. `선생님&nbsp;한&nbsp;분`, `그&nbsp;한&nbsp;가지입니다`) so no determiner or particle is left stranded at the end
   of a line at 390px or 1440px; `.nb{white-space:nowrap}` keeps parentheticals and currency symbols together.
 - **Tuition**: intentionally left blank. The KRW (₩) and EUR (€) slots are placeholder lines in the
-  *Term & Tuition* block on `apply.html`; fill in the numbers there (search for `class="blank"`).
+  *Term & Tuition* block in `#inquire`; fill in the numbers there (search for `class="blank"`).
 - **Images**: the workbook, Power 15 and Charlotte’s Web pages were rendered from the source PDFs at 160 dpi,
   resized to 1000×1414 and lightly compressed. Replace the files in `images/` with the same names to swap content.
 - **Contact**: Instagram and Naver Blog links are live; the email and KakaoTalk rows are marked
