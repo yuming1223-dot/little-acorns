@@ -1,6 +1,6 @@
 # Deep Dive Reading — website prototype
 
-A single-page, bilingual (EN / KR) static site. No build step, no dependencies to install.
+A four-page, bilingual (EN / KR) static site. No build step, no dependencies to install.
 
 ## View it
 
@@ -12,22 +12,41 @@ python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
+## Pages
+
+| File | Page | Sections |
+| --- | --- | --- |
+| `index.html` | 홈 / Home | hero, manifesto, why, how a week works, Kevin, next-step cards |
+| `curriculum.html` | 커리큘럼 / Curriculum | Trinity banner, four levels, Roald Dahl track, nonfiction & debate, materials + lightbox, Power 15 |
+| `stories.html` | 후기 · 성장 기록 / Stories | six parent voices, live Zoom photo, 2023 → 2026 growth timeline, source links |
+| `apply.html` | 수강 안내 · 신청 / Apply | tuition (KRW / EUR blanks), term facts, time zones, Google Form CTA |
+
+The same header, footer, `KR / EN` switch, mobile drawer and language memory (localStorage) run on all four
+pages; `aria-current="page"` marks the active nav item. Shared markup (head, header, footer) is duplicated
+the way a static site usually does it — edit all four when changing the nav.
+
 ## What is inside
 
 ```
-index.html                  all page content, both languages inline
+index.html                  home page
+curriculum.html             curriculum page
+stories.html                stories & growth page
+apply.html                  tuition & application page
 assets/css/style.css        the visual system (navy / gold / cream)
 assets/js/main.js           EN·KR switch, mobile menu, lightbox, copy-template
 assets/fonts/               Playfair Display + Inter (self-hosted woff2)
 images/                     logo lockups (transparent PNG), workbook page previews,
-                            trinity-bookshelf.jpg, nonfiction-news-desk.jpg,
-                            nonfiction-history-world.jpg and covers/ (book cover photos)
+                            trinity-bookshelf.jpg, nonfiction-magazine-cover.png,
+                            nonfiction-broadsheet.png and covers/ (book cover photos)
 ```
 
 - **Language**: Korean is the default for first-time visitors (most families are in Korea); the header
-  `KR / EN` switch overrides it and remembers the choice in `localStorage`. Every string lives in
-  `data-en` / `data-kr` attributes in `index.html` — edit both sides of a pair. The static markup carries
-  the English text; `main.js` applies the chosen language (Korean by default) on load.
+  `KR / EN` switch overrides it and remembers the choice in `localStorage`, so it carries across all four
+  pages. Every string lives in `data-en` / `data-kr` attributes — edit both sides of a pair. The static markup
+  carries the English text; `main.js` applies the chosen language (Korean by default) on load. Page titles and
+  descriptions per language sit on `<body data-title-en|kr>` / `data-desc-en|kr`.
+- **Ampersands**: Playfair Display draws `&` as a swash, so English headings spell it out as `and`
+  (e.g. *English News and Current Affairs*). Small uppercase Inter chips such as `CAUSE & EVIDENCE` keep `&`.
 - **Korean typography**: `word-break: keep-all` is applied to headings and body copy when `data-lang="kr"`,
   so words break between words, never mid-word.
 - **Program**: four levels — Starter (AR 1.0–2.9, 7+ books), Level 1 Foundation (3.0–5.6, 18), Level 2
@@ -53,18 +72,18 @@ images/                     logo lockups (transparent PNG), workbook page previe
   parent’s published two-year review — followed by the **2.5-year growth timeline** (2023 → 2026): five
   steps from Roald Dahl in G5 to *Tuesdays with Morrie* / *The Curious Incident* in G8, with two links to
   the parent’s original blog posts. Horizontal rail on desktop, vertical rail from 1080px down.
-- **Nonfiction & Current Affairs programme** (`#nonfiction`, navy-and-gold, right after the Program
-  section): the current-affairs, history and nonfiction strand, presented as part of the same twelve-week
-  programme rather than a separate course. Two generated editorial photographs
-  (`images/nonfiction-news-desk.jpg`, `images/nonfiction-history-world.jpg`), a 4-novel / 3-session rhythm
+- **Nonfiction & Current Affairs programme** (`curriculum.html#nonfiction`, navy-and-gold, right after the
+  Program section): the current-affairs, history and nonfiction strand, presented as part of the same
+  twelve-week programme rather than a separate course. Two generated editorial visuals
+  (`images/nonfiction-magazine-cover.png`, `images/nonfiction-broadsheet.png`), a 4-novel / 3-session rhythm
   strip (`예: 4권 정규 코스 구성 → 원서 ① → 시사·역사 스페셜 1 → …`), four pillars with tag rows, a format
-  block and a gold CTA to the Google Form. The smaller “between books” box in the week section is now a
-  one-line pointer to `#nonfiction`. Both languages are carried in `data-en-html` / `data-kr-html`.
+  block and a gold CTA to the Google Form. The “between books” box in the home page’s week section points
+  to it. Both languages are carried in `data-en-html` / `data-kr-html`.
 - **Korean line breaks**: headings and key copy carry deliberate `<br>` breaks and `&nbsp;` bindings
   (e.g. `선생님&nbsp;한&nbsp;분`, `그&nbsp;한&nbsp;가지입니다`) so no determiner or particle is left stranded at the end
   of a line at 390px or 1440px; `.nb{white-space:nowrap}` keeps parentheticals and currency symbols together.
 - **Tuition**: intentionally left blank. The KRW (₩) and EUR (€) slots are placeholder lines in the
-  *Term & Tuition* block; fill in the numbers in `index.html` (search for `class="blank"`).
+  *Term & Tuition* block on `apply.html`; fill in the numbers there (search for `class="blank"`).
 - **Images**: the workbook, Power 15 and Charlotte’s Web pages were rendered from the source PDFs at 160 dpi,
   resized to 1000×1414 and lightly compressed. Replace the files in `images/` with the same names to swap content.
 - **Contact**: Instagram and Naver Blog links are live; the email and KakaoTalk rows are marked

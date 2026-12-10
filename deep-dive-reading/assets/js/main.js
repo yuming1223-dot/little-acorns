@@ -67,9 +67,12 @@
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
 
-    document.title = COPY[lang].title;
+    // Each page carries its own title / description; COPY is the fallback.
+    var pageTitle = body.getAttribute('data-title-' + lang);
+    document.title = pageTitle || COPY[lang].title;
     var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', COPY[lang].desc);
+    var pageDesc = body.getAttribute('data-desc-' + lang);
+    if (md) md.setAttribute('content', pageDesc || COPY[lang].desc);
 
     // captions of an open lightbox
     var lb = document.getElementById('lightbox');

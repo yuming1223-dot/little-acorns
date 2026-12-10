@@ -1200,3 +1200,55 @@ body[data-lang="kr"] .word-card .d{word-break:keep-all;overflow-wrap:break-word}
 body[data-lang="kr"] .eyebrow{font-size:12px;letter-spacing:.18em}
 body[data-lang="kr"] .zone,
 body[data-lang="kr"] .level-name{letter-spacing:.18em}
+
+/* ---------- multipage: nav state ---------- */
+.nav-links a[aria-current="page"]{color:var(--navy)}
+.nav-links a[aria-current="page"]::after{width:100%;background:var(--gold)}
+.nav-links a[aria-current="page"]:hover{color:var(--navy)}
+.mobile-menu a[aria-current="page"]{color:var(--gold)}
+.mobile-menu a.mm-cta{color:var(--gold);border-bottom:0;padding-top:20px;letter-spacing:.16em}
+
+/* ---------- multipage: next-step cards (home) ---------- */
+.next-steps{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+  background:rgba(217,199,154,.3);border:1px solid rgba(217,199,154,.3);
+}
+.next-card{
+  display:flex;flex-direction:column;gap:12px;min-width:0;
+  padding:clamp(26px,2.8vw,38px);background:var(--navy-deep);
+  transition:background .4s var(--ease);
+}
+.next-card:hover{background:var(--navy-soft)}
+.next-no{
+  font-family:var(--serif);font-size:12.5px;letter-spacing:.24em;color:var(--gold-soft);
+}
+.next-card h3{font-size:clamp(19px,1.9vw,24px);line-height:1.24;color:var(--cream);margin:0}
+.next-card p{margin:0;font-size:13.4px;line-height:1.82;color:rgba(250,247,240,.68)}
+.next-go{
+  margin-top:auto;padding-top:16px;
+  font-size:10.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--gold-soft);transition:color .3s var(--ease);
+}
+.next-card:hover .next-go{color:var(--cream)}
+body[data-lang="kr"] .next-go,
+body[data-lang="kr"] .mm-cta{letter-spacing:.08em;text-transform:none;font-size:11.5px}
+@media (max-width:980px){.next-steps{grid-template-columns:1fr}}
+
+/* ---------- multipage: apply CTA ---------- */
+.apply-facts{margin-top:clamp(28px,3vw,40px)}
+.apply-cta{
+  margin-top:clamp(30px,3.4vw,44px);padding-top:clamp(26px,3vw,36px);
+  border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;
+}
+.apply-cta p{margin:0;flex:1 1 320px;min-width:0;font-size:12.8px;line-height:1.75;color:var(--muted)}
+body[data-lang="kr"] .apply-cta p{word-break:keep-all}
+@media (max-width:720px){
+  .apply-cta .btn{width:100%}
+  .apply-cta p{flex:1 1 100%}
+}
+
+/* 4-up term facts: an English title that wraps keeps every paragraph top level */
+@media (min-width:721px){
+  body[data-lang="en"] .apply-facts h4{min-height:2.16em}
+}
