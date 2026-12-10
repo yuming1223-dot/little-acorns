@@ -346,6 +346,8 @@ body.menu-open .mobile-menu{display:block}
   margin-bottom:18px;display:block;letter-spacing:.06em;
 }
 .strength h3{margin-bottom:14px}
+.strength h3 br.br-narrow{display:none}
+@media (max-width:520px){.strength h3 br.br-narrow{display:inline}}
 .strength p{font-size:14.8px;line-height:1.8;color:var(--muted)}
 .strength h3 .tick{color:var(--gold)}
 
