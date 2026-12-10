@@ -340,7 +340,35 @@ body.menu-open .mobile-menu{display:block}
   background:var(--cream-2);border-radius:1px;padding:6px 10px 5px;white-space:nowrap;
 }
 .level-desc{font-size:14.6px;color:var(--muted);line-height:1.78;margin-bottom:24px}
-.level-books{border-top:1px solid var(--line-soft);padding-top:20px;margin-top:0}
+/* representative covers fanned inside each level card */
+.level-covers{margin-top:22px;padding-top:22px;border-top:1px solid var(--line-soft)}
+.cover-fan{
+  --cw:clamp(62px,18%,100px);
+  list-style:none;margin:0;padding:4px 0 6px 4px;
+  display:flex;align-items:flex-end;
+}
+.cover-fan li{
+  flex:0 0 auto;width:var(--cw);position:relative;
+  transform-origin:50% 100%;
+  transition:transform .6s var(--ease),margin-left .6s var(--ease);
+}
+.cover-fan li+li{margin-left:calc(var(--cw) * -.25)}
+.cover-fan li:nth-child(1){transform:rotate(-6.5deg) translateY(5px);z-index:1}
+.cover-fan li:nth-child(2){transform:rotate(-2deg) translateY(0);z-index:2}
+.cover-fan li:nth-child(3){transform:rotate(2.5deg) translateY(4px);z-index:3}
+.cover-fan li:nth-child(4){transform:rotate(7deg) translateY(1px);z-index:4}
+.cover-fan img{
+  display:block;width:100%;height:auto;aspect-ratio:2/3;
+  object-fit:cover;object-position:center top;border-radius:2px;
+  background:var(--cream-2);
+  box-shadow:0 1px 2px rgba(9,20,38,.2),0 12px 20px -12px rgba(9,20,38,.55);
+  transition:box-shadow .5s var(--ease),transform .5s var(--ease);
+}
+.level-covers:hover .cover-fan li+li{margin-left:calc(var(--cw) * -.06)}
+.level-covers:hover .cover-fan li{transform:rotate(0) translateY(-3px)}
+.level-covers:hover .cover-fan img{box-shadow:0 2px 4px rgba(9,20,38,.16),0 20px 30px -16px rgba(9,20,38,.6)}
+.level-covers .cover-fan li:hover{transform:rotate(0) translateY(-11px);z-index:9}
+.level-books{border-top:0;padding-top:16px;margin-top:0}
 .level-books .label{
   font-size:9.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
   display:block;margin-bottom:12px;
@@ -425,67 +453,32 @@ body.menu-open .mobile-menu{display:block}
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
     linear-gradient(180deg,rgba(12,29,56,.34),rgba(12,29,56,0) 34%),
-    linear-gradient(0deg,rgba(12,29,56,.92),rgba(12,29,56,.30) 40%,rgba(12,29,56,0) 70%);
+    linear-gradient(0deg,rgba(12,29,56,.52),rgba(12,29,56,.10) 34%,rgba(12,29,56,0) 62%);
 }
-.program-banner figcaption{
-  position:absolute;left:0;right:0;bottom:0;z-index:1;
-  padding:0 clamp(22px,4vw,56px) clamp(16px,2.2vw,26px);
-  padding-left:max(var(--pad),calc((100% - var(--wrap))/2 + var(--pad)));
-  padding-right:max(var(--pad),calc((100% - var(--wrap))/2 + var(--pad)));
-  display:flex;align-items:center;gap:12px;
-  font-family:var(--sans);font-size:10.5px;font-weight:500;
-  letter-spacing:.22em;text-transform:uppercase;line-height:1.7;
-  color:var(--gold-soft);
-}
-.program-banner figcaption::before{
-  content:"";flex:0 0 auto;width:34px;height:1px;
-  background:linear-gradient(90deg,var(--gold),rgba(181,154,91,.15));
-}
-body[data-lang="kr"] .program-banner figcaption{letter-spacing:.14em;text-transform:none;font-size:11.5px}
 
 /* ---------- book cover shelves ---------- */
-.cover-shelf,.cover-strip{
+.cover-shelf{
   list-style:none;margin:0;padding:0;
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
   gap:clamp(14px,1.9vw,26px);
 }
-.cover-strip{grid-template-columns:repeat(6,minmax(0,1fr))}
-.cover-shelf li,.cover-strip li{min-width:0}
-.cover-shelf figure,.cover-strip figure{margin:0;display:flex;flex-direction:column}
-.cover-shelf img,.cover-strip img{
+.cover-shelf li{min-width:0}
+.cover-shelf figure{margin:0;display:flex;flex-direction:column}
+.cover-shelf img{
   width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:center top;
   border-radius:3px;background:rgba(250,247,240,.06);
   box-shadow:0 1px 2px rgba(9,20,38,.28),0 14px 26px -14px rgba(9,20,38,.62);
   transition:transform .5s var(--ease),box-shadow .5s var(--ease);
 }
-.cover-shelf li:hover img,.cover-strip li:hover img{
+.cover-shelf li:hover img{
   transform:translateY(-8px);
   box-shadow:0 3px 6px rgba(9,20,38,.22),0 26px 40px -18px rgba(9,20,38,.6);
 }
-.cover-shelf figcaption,.cover-strip figcaption{
+.cover-shelf figcaption{
   margin-top:11px;
   font-family:var(--serif);font-style:italic;font-size:12.5px;line-height:1.35;
-  color:var(--cream);
+  color:rgba(250,247,240,.86);
 }
-.cover-shelf figcaption{color:rgba(250,247,240,.86)}
-.cover-strip figcaption{color:var(--navy)}
-.cover-strip .lv{
-  display:block;margin-top:5px;
-  font-family:var(--sans);font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
-  color:var(--gold);
-}
-body[data-lang="kr"] .cover-strip .lv{letter-spacing:.12em}
-
-/* signature shelf (cream) */
-.signature-shelf{margin-top:clamp(34px,4vw,52px);border-top:1px solid rgba(181,154,91,.32);padding-top:clamp(26px,3vw,36px)}
-.shelf-head{margin-bottom:clamp(22px,2.6vw,32px)}
-.shelf-head h4{
-  font-family:var(--serif);font-weight:500;font-size:clamp(18px,1.5vw,23px);line-height:1.35;
-  letter-spacing:-.015em;color:var(--navy);margin:0;
-  text-wrap:balance;
-}
-.shelf-head .eyebrow{margin-bottom:14px}
-.shelf-note{font-size:13px;line-height:1.75;color:var(--muted);margin:14px 0 0;max-width:640px}
 .contact-row--form .k{color:var(--gold-soft)}
 .contact-row--form .v{color:var(--gold-soft)}
 .contact-row--form a.v:hover{color:var(--cream)}
@@ -783,7 +776,7 @@ body[data-lang="kr"] .growth-grade{letter-spacing:.06em}
   .hero-art{min-height:460px}
   .levels{grid-template-columns:1fr}
   .level-index{font-size:44px}
-  .level-books{margin-top:28px}
+  .level-covers{margin-top:26px}
   /* timeline: horizontal rail needs the full 5-column width, so stack under tablets */
   .growth-track{grid-template-columns:1fr}
   .growth-track li{padding:0 0 30px 26px;border-left:1px solid var(--line)}
@@ -816,7 +809,6 @@ body[data-lang="kr"] .growth-grade{letter-spacing:.06em}
   .voices-grid{grid-template-columns:1fr}
   .voice blockquote{padding-right:46px}
   .special-track{grid-template-columns:1fr;gap:26px}
-  .cover-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 16px}
   .tuition{grid-template-columns:1fr;gap:24px}
   .currency{border-left:0;border-top:1px solid rgba(181,154,91,.3);padding-left:0;padding-top:20px}
   .footer-top{grid-template-columns:1fr 1fr}
@@ -862,10 +854,8 @@ body[data-lang="kr"] .growth-grade{letter-spacing:.06em}
   .cover-shelf::-webkit-scrollbar{display:none;height:0}
   .cover-shelf li{scroll-snap-align:start}
   .cover-shelf figcaption{font-size:11.5px}
-  .cover-strip figcaption{font-size:11px}
+  .cover-fan{--cw:clamp(64px,20%,96px)}
   .program-banner img{height:clamp(165px,42vw,235px)}
-  .program-banner figcaption{font-size:10px;letter-spacing:.14em;text-transform:none;line-height:1.65}
-  .program-banner figcaption::before{width:22px}
   .hero-art{display:flex;gap:12px;align-items:flex-start}
   .hero-page-main{width:58%;margin-left:0;order:1}
   .hero-page-back{position:relative;width:42%;right:auto;top:auto;margin-top:26px;order:2}

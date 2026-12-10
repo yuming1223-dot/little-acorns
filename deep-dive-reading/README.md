@@ -36,12 +36,16 @@ images/                     logo lockups (transparent PNG), workbook page previe
   titles are added every term, so the Program headline frames it as an *endless bookshelf* rather than a fixed
   total.
 - **Endless bookshelf banner**: `images/trinity-bookshelf.jpg` — a generated, editorial Long Room (Trinity
-  College Dublin) library image, full-bleed at the top of the Program section, with a bilingual caption.
-- **Book covers**: `images/covers/` holds 16 real cover photographs, downloaded once and served from the repo
-  (no external hotlinking). Ten Roald Dahl covers sit under the special track; six signature covers
-  (*Charlotte’s Web*, *The One and Only Ivan*, *Holes*, *Wonder*, *The Giver*, *Tuesdays with Morrie*) form the
-  strip below it. Each is normalised to 420px wide and shown in a 2:3 frame; the Dahl row becomes a swipeable
-  rail on phones.
+  College Dublin) library image, full-bleed at the top of the Program section, with no caption so the photo
+  stands on its own.
+- **Book covers**: `images/covers/` holds 22 real cover images, downloaded once and served from the repo
+  (no external hotlinking). Ten Roald Dahl covers sit under the special track; inside each of the four level
+  cards, 3–4 representative covers (*Starter*: The Magic Finger, The Enormous Crocodile, Mercy Watson to the
+  Rescue, Nate the Great · *Level 1*: Charlotte’s Web, The One and Only Ivan, Matilda, Charlie and the
+  Chocolate Factory · *Level 2*: Holes, Wonder, Hatchet, Coraline · *Level 3*: The Giver, Tuesdays with Morrie,
+  Animal Farm, The Outsiders) fan out above the reading list and spread on hover. Each is normalised to 420px
+  wide (smaller originals kept at native size) and shown in a 2:3 frame; the Dahl row becomes a swipeable rail
+  on phones.
 - **Materials gallery**: two sets, one per book — *Mr. Popper’s Penguins* (4 pages) and *Charlotte’s Web*
   (3 pages). Every page opens in the lightbox.
 - **Voices**: 6 cards — four real parent messages (children’s names removed) and two quotes from a
