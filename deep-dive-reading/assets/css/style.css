@@ -857,8 +857,9 @@ body[data-lang="kr"] .growth-grade{letter-spacing:.06em}
   .cover-shelf{
     grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:44%;gap:14px;
     overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
-    padding-bottom:10px;scrollbar-width:thin;
+    padding-bottom:10px;scrollbar-width:none;-ms-overflow-style:none;
   }
+  .cover-shelf::-webkit-scrollbar{display:none;height:0}
   .cover-shelf li{scroll-snap-align:start}
   .cover-shelf figcaption{font-size:11.5px}
   .cover-strip figcaption{font-size:11px}
