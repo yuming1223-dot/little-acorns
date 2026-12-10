@@ -16,10 +16,12 @@ python3 -m http.server 8000
 
 | File | What it is |
 | --- | --- |
-| `index.html` | everything, in one scrolling page — hero, manifesto, `#why`, `#week`, `#about` (Kevin), `#program`, `#nonfiction`, `#materials`, `#voices`, `#global` (time zones), `#inquire` (tuition), `#contact` (enquiry), closing cards |
+| `index.html` | everything, in one scrolling page — hero, manifesto, `#why`, `#week`, `#about` (Kevin), `#program`, `#nonfiction`, `#materials`, `#voices`, `#global` (time zones), `#inquire` (tuition), `#contact` (enquiry) |
 | `curriculum.html` | instant redirect → `index.html#program` |
 | `stories.html` | instant redirect → `index.html#voices` |
 | `apply.html` | instant redirect → `index.html#inquire` |
+
+The page ends on the enquiry block, so the last thing on screen is the form CTA and the footer.
 
 The three redirect files exist only so links made while the site was briefly split into four pages still
 land in the right place; nothing is ever shown there for more than an instant.
