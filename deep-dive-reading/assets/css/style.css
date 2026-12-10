@@ -833,15 +833,14 @@ body[data-lang="kr"] .growth-photo figcaption{letter-spacing:.05em}
 .nf-head .lead{margin-top:clamp(22px,2.4vw,30px);max-width:660px;font-size:clamp(15.5px,1.08vw,17.5px)}
 
 .nf-spread{
-  display:grid;grid-template-columns:1.16fr .84fr;gap:clamp(14px,1.8vw,24px);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,24px);
   margin-top:clamp(38px,4.6vw,62px);align-items:start;
 }
 .nf-photo{margin:0;min-width:0}
 .nf-photo img{
-  width:100%;height:clamp(240px,30vw,400px);object-fit:cover;object-position:center 52%;
+  display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;
   background:rgba(250,247,240,.05);border:1px solid rgba(217,199,154,.24);
 }
-.nf-photo:first-child img{object-position:center 58%}
 .nf-photo figcaption{
   display:flex;gap:12px;align-items:baseline;
   margin-top:14px;font-size:11.5px;line-height:1.6;letter-spacing:.1em;
@@ -886,6 +885,49 @@ body[data-lang="kr"] .nf-rhythm-label{letter-spacing:.14em;font-size:11px;text-t
 }
 .nf-rhythm-note{
   margin:18px 0 0;font-size:13px;line-height:1.75;color:rgba(250,247,240,.6);
+}
+
+.nf-debate{
+  margin-top:clamp(30px,3.6vw,46px);padding:clamp(24px,2.8vw,36px);
+  border:1px solid rgba(181,154,91,.4);position:relative;
+  background:
+    radial-gradient(120% 140% at 0% 0%,rgba(181,154,91,.12),rgba(181,154,91,0) 58%),
+    rgba(250,247,240,.04);
+}
+.nf-debate::before{
+  content:"";position:absolute;top:0;left:0;bottom:0;width:2px;
+  background:linear-gradient(180deg,var(--gold),rgba(181,154,91,0));
+}
+.nf-debate-label{
+  font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold-soft);margin:0 0 14px;
+}
+body[data-lang="kr"] .nf-debate-label{letter-spacing:.14em;font-size:11px;text-transform:none}
+.nf-debate-head{max-width:760px}
+.nf-debate h3{
+  font-family:var(--serif);font-weight:500;color:var(--cream);
+  font-size:clamp(21px,2.3vw,29px);line-height:1.3;letter-spacing:-.015em;
+  margin:0 0 14px;word-break:keep-all;
+}
+.nf-debate-lead{
+  font-size:14.4px;line-height:1.85;color:rgba(250,247,240,.72);margin:0;word-break:keep-all;
+}
+.nf-debate-gains{
+  list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:clamp(18px,2vw,26px) 0 0;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.2vw,30px);
+  border-top:1px solid rgba(181,154,91,.3);
+}
+.nf-debate-gains li{min-width:0}
+.nf-gain-no{
+  display:block;font-size:9.5px;font-weight:600;letter-spacing:.22em;
+  color:var(--gold-soft);margin-bottom:10px;
+}
+.nf-debate-gains h4{
+  font-family:var(--serif);font-weight:500;font-size:clamp(15.5px,1.5vw,18px);
+  line-height:1.34;letter-spacing:-.01em;color:var(--cream);margin:0 0 9px;word-break:keep-all;
+}
+.nf-debate-gains p{
+  margin:0;font-size:12.8px;line-height:1.75;color:rgba(250,247,240,.62);word-break:keep-all;
 }
 
 .nf-subhead{
@@ -1086,7 +1128,7 @@ body[data-lang="kr"] .bb-pointer a{letter-spacing:.06em;text-transform:none;font
 /* ---------- nonfiction programme: responsive ---------- */
 @media (max-width:980px){
   .nf-spread{grid-template-columns:1fr;gap:clamp(20px,3vw,30px)}
-  .nf-photo img{height:clamp(230px,44vw,360px)}
+  .nf-photo img{aspect-ratio:3/2;height:auto}
   .nf-pillars{grid-template-columns:1fr}
   .nf-close{grid-template-columns:1fr;gap:24px}
   .nf-cta{justify-self:start;max-width:none}
@@ -1103,13 +1145,19 @@ body[data-lang="kr"] .bb-pointer a{letter-spacing:.06em;text-transform:none;font
   .nf-flow .nf-arrow{
     display:flex;justify-content:center;padding:7px 0;transform:rotate(90deg);
   }
-  .nf-photo img{height:clamp(200px,52vw,300px)}
+  .nf-photo img{aspect-ratio:3/2;height:auto}
   .nf-photo figcaption{font-size:11px;gap:9px;letter-spacing:.06em;margin-top:11px}
+  .nf-debate-gains{grid-template-columns:1fr;gap:18px}
   .nf-pillar{padding:24px 20px}
   .nf-pillar p{font-size:13.6px;line-height:1.85}
   .nf-close-body{font-size:13.6px;line-height:1.85}
   .nf-cta{width:100%;justify-self:stretch;white-space:normal;max-width:none}
   .nf-rhythm-note{font-size:12.4px}
+}
+
+/* line-break helpers: designed <br>s that collapse on narrow screens */
+@media (max-width:980px){
+  .lead br.lb{display:none}
 }
 
 /* ---------- anchor offset ---------- */
