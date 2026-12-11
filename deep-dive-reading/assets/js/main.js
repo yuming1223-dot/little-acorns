@@ -15,7 +15,7 @@
   var COPY = {
     en: {
       title: 'Deep Dive Reading — Read Deeply. Think Critically. Discuss Meaningfully.',
-      desc: 'A selective online literature and discussion program for students who are ready to think beyond the words. Four students, one teacher, twelve weeks at a time.',
+      desc: 'A selective online literature and discussion program for students who are ready to think beyond the words. Four students, one teacher, sixteen weeks at a time.',
       copied: 'Copied to clipboard',
       template:
         'Hello Deep Dive Reading,\n' +
@@ -27,7 +27,7 @@
     },
     kr: {
       title: '딥다이브리딩 — 깊이 읽고, 비판적으로 생각하고, 함께 이야기합니다.',
-      desc: '단어는 다 읽는데 그 다음이 막히는 아이들을 위한 소수정예 온라인 원서 문학·토론 프로그램. 정원 4명, 선생님 한 분, 12주씩.',
+      desc: '단어는 다 읽는데 그 다음이 막히는 아이들을 위한 소수정예 온라인 원서 문학·토론 프로그램. 정원 4명, 선생님 한 분, 16주씩.',
       copied: '복사되었습니다',
       template:
         '안녕하세요, 딥다이브리딩 수업 문의드립니다.\n\n' +
