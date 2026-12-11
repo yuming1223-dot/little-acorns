@@ -99,8 +99,8 @@ body[data-lang="en"] .voice blockquote{text-wrap:pretty}
 
 /* the hero's last sentence sits on its own lines, split evenly instead of leaving “a month.” alone */
 .hero-sub .hero-tail{display:block;text-wrap:balance}
-.hero-tail .hb{display:none}
-@media (max-width:600px){.hero-tail .hb{display:inline}}
+.hero-tail .hw{display:none}
+@media (min-width:601px){.hero-tail .hw{display:inline}}
 /* a touch more measure for the testimonial column so no quote ends on a single word */
 @media (min-width:561px){body[data-lang="en"] .voice blockquote{padding-right:0}}
 
