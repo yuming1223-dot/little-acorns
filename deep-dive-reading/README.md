@@ -56,12 +56,15 @@ images/                     logo lockups (transparent PNG), workbook page previe
   (e.g. *English News and Current Affairs*). Small uppercase Inter chips such as `CAUSE & EVIDENCE` keep `&`.
 - **Korean typography**: `word-break: keep-all` is applied to headings and body copy when `data-lang="kr"`,
   so words break between words, never mid-word.
-- **Program**: four levels — Starter (AR 1.0–2.9, 7+ books), Level 1 Foundation (3.0–5.6, 18), Level 2
-  Deepening (4.5–6.2, 13), Level 3 Critical Seminar (5.5–7.5+, 8) — shown as a 2×2 grid. All **46+ titles**
-  of the archive are printed in full inside each card (two columns on desktop, one on phones), so nothing
-  is hidden behind a toggle. Book counts appear in each card’s top-right tag. The shelf keeps growing: new
-  titles are added every term, so the Program headline frames it as an *endless bookshelf* rather than a fixed
-  total.
+- **Program**: a term runs **sixteen weeks around three books**, with a current-affairs session after each one.
+  Four levels — Starter (early chapter books, AR 2.0–3.2), Level 1 Foundation (3.0–5.6), Level 2 Deepening
+  (4.5–6.2), Level 3 Critical Seminar (5.5–7.5+) — shown as a 2×2 grid. Every title of the archive is printed
+  in full inside each card (two columns on desktop, one on phones), so nothing is hidden behind a toggle.
+  **No book counts are shown anywhere**: each card's top-right tag carries an endless mark (`∞`), the list
+  labels read *Selected Reading*, and the Program headline frames the shelf as an *endless bookshelf* — new
+  titles are added every term. A short **Level & Placement** note under the intro says placement is not
+  decided by age or an AR score alone, but by whether a student can read independently, explain key ideas,
+  interpret a character and join a group discussion.
 - **Endless bookshelf banner**: `images/trinity-bookshelf.jpg` — a generated, editorial Long Room (Trinity
   College Dublin) library image, full-bleed at the top of the Program section, with no caption so the photo
   stands on its own.
@@ -73,6 +76,10 @@ images/                     logo lockups (transparent PNG), workbook page previe
   Animal Farm, The Outsiders) fan out above the reading list and spread on hover. Each is normalised to 420px
   wide (smaller originals kept at native size) and shown in a 2:3 frame; the Dahl row becomes a swipeable rail
   on phones.
+- **Feedback rhythm**: the week flow is Read → Workbook → Discuss → **Book Wrap-Up**. Written feedback lands
+  once per book (*after* each book is finished), not weekly, and the workbook is not marked before class.
+  Step 03 of the Question → Prompt → Response example carries a `Sample Response` / `예시 답변` label so the
+  illustration is never mistaken for a student’s submitted work.
 - **Materials gallery**: two sets, one per book — *Mr. Popper’s Penguins* (4 pages, the last being the
   Power 15 vocabulary cover) and *Charlotte’s Web* (3 pages). Every page opens in the lightbox. The old
   standalone Power 15 block (four sample words: *pompous*, *absent-minded*, *mischief*, *blizzard*) was
@@ -83,9 +90,9 @@ images/                     logo lockups (transparent PNG), workbook page previe
   the parent’s original blog posts. Horizontal rail on desktop, vertical rail from 1080px down.
 - **Nonfiction & Current Affairs programme** (`#nonfiction`, navy-and-gold, right after the
   Program section): the current-affairs, history and nonfiction strand, presented as part of the same
-  twelve-week programme rather than a separate course. Two generated editorial visuals
-  (`images/nonfiction-magazine-cover.png`, `images/nonfiction-broadsheet.png`), a 4-novel / 3-session rhythm
-  strip (`예: 4권 정규 코스 구성 → 원서 ① → 시사·역사 스페셜 1 → …`), four pillars with tag rows, a format
+  sixteen-week programme rather than a separate course. Two generated editorial visuals
+  (`images/nonfiction-magazine-cover.png`, `images/nonfiction-broadsheet.png`), a 3-book / 3-session rhythm
+  strip (`예: 원서 3권 정규 코스 구성 → 원서 1 → 논픽션·시사 1 → …`), four pillars with tag rows, a format
   block and a gold CTA to the Google Form. The “between books” box in the home page’s week section points
   to it. Both languages are carried in `data-en-html` / `data-kr-html`.
 - **Korean line breaks**: headings and key copy carry deliberate `<br>` breaks and `&nbsp;` bindings
